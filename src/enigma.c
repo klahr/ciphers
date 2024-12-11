@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 
-//#include <ciphers/enigma.h>
-#include "../include/ciphers/enigma.h"
+#include "ciphers/enigma.h"
 #include <string.h>
 #include <ctype.h>
 
@@ -31,7 +30,7 @@ void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, 
 	output[n] = 0;
 }
 
-char Engima_ProcessLetter(enigma_t* device, char c) {
+char Enigma_ProcessLetter(enigma_t* device, char c) {
 	return c;
 }
 
