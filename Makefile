@@ -5,8 +5,8 @@ LDFLAGS = -shared
 SRC_DIR = ./src
 OBJ_DIR = ./obj
 BUILD_DIR = ./lib
-INSTALL_DIR = /usr/local/lib
-HEADER_INSTALL_DIR = /usr/local/include
+INSTALL_DIR = /usr/lib
+HEADER_INSTALL_DIR = /usr/include
 
 TARGET = $(BUILD_DIR)/libciphers.so
 
@@ -31,7 +31,7 @@ install: $(TARGET)
 
 uninstall:
 	@rm -f $(INSTALL_DIR)/libciphers.so
-	@rm -f $(HEADER_INSTALL_DIR)/ciphers
+	@rm -rf $(HEADER_INSTALL_DIR)/ciphers
 
 clean:
 	rm -rf $(OBJ_DIR) $(BUILD_DIR)
