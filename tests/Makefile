@@ -22,6 +22,7 @@ $(OBJ_DIR)/%.c.o: %.c
 
 clean:
 	rm -rf $(OBJ_DIR)
+	rm -rf ./src
 	rm -f $(TARGET)
 
 .PHONY: all clean
