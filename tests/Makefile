@@ -1,23 +1,23 @@
 CC = gcc
-CFLAGS = -I../include -Wall -Wextra -pedantic
-LDFLAGS = -L../lib -lciphers -lunit-check
+CFLAGS = -I../include -Wall -Wextra -pedantic -O0 -g
+LDFLAGS = -L../lib -lunit-check
 
-SRC_DIR = .
+SRC_DIRS = . ../src
 OBJ_DIR = ./obj
 BUILD_DIR = .
 
 TARGET = $(BUILD_DIR)/tests
 
-SRCS = $(wildcard $(SRC_DIR)/*.c)
-OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+SRCS = $(foreach dir, $(SRC_DIRS), $(wildcard $(dir)/*.c))
+OBJS = $(SRCS:%=$(OBJ_DIR)/%.o)
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
-	@mkdir -p $(OBJ_DIR)
+$(OBJ_DIR)/%.c.o: %.c
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
