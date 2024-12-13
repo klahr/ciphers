@@ -26,13 +26,15 @@ void Enigma_Init(enigma_t* device) {
 
 void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, size_t output_size) {
 	size_t n = 0;
+	size_t l = 0;
 	for (size_t i = 0; i < strlen(message) && n < output_size-1; ++i) {
 		char c = toupper(message[i]);
 		if (c >= 'A' && c <= 'Z') {
 			c = Enigma_ProcessLetter(device, c);
-			if (i != 0 && c != 0 && i%5 == 0) {
+			if (l != 0 && c != 0 && l%5 == 0) {
 				output[n++] = ' ';
 			}
+			++l;
 			output[n++] = c;
 		}
 	}

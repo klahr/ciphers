@@ -15,6 +15,26 @@ TEST(Enigma) {
 	ASSERT_STR_EQ(decrypted, "AAAAA", "BDZGO -> AAAAA");
 }
 
+TEST(Enigma_LongMessage) {
+	enigma_t device;
+	Enigma_Init(&device);
+
+	char encrypted[2048] = {0};
+	Enigma_ProcessMessage(&device, 
+		"Hey there, this is a super serious message that deserves your utmost care and attention. " 
+		"By the way, don't you dare forget to remember not to forget! "
+		"Honestly, I dream of the day I finally stop forgetting to not forget... " 
+		"but, let's face it, that's probably wishful thinking.",
+		encrypted, sizeof(encrypted));
+	ASSERT_STR_EQ(encrypted,
+		"ILWFM NNYHN BARNM DSKOV KPKUR HRJXI YGQXX GIWOT GUIYV PBDXL "
+		"JVZIU VEVKQ BQJTE EYYEL FZVCA EBZDE YRWKG PLXZY PAZIQ BRLWV "
+		"DJGIC LKSER PQTPD ASKGT MRDQH JYOPM JNCTQ CKNJB BSESM GBDOM "
+		"AQXKV UANRK JXZCO XPNSG QPAKG RASHX ONJYX VDYTE ZRYSZ SUSGH "
+		"KXJJL QADOL ALSA",
+		"encrypted"); 
+}
+
 int main(void) {
 	return UC_PrintResults();
 }
