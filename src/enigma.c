@@ -91,9 +91,12 @@ int Enigma_RotorPosition(enigma_t* device, int rotor_index) {
 }
 
 char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_index) {
-	int entry_index = (c - 'A' + Enigma_RotorPosition(device, rotor_index));
+	int entry_index = c - 'A' + Enigma_RotorPosition(device, rotor_index);
+	if (entry_index >= 26) {
+		entry_index -= 26;
+	}
 	char entry = device->rotors[rotor_index]->wiring[entry_index];
-	int exit_index = entry - 'A' - device->rotor_positions[rotor_index];
+	int exit_index = entry - 'A' - Enigma_RotorPosition(device, rotor_index);
 	if (exit_index < 0) {
 		exit_index += 26;
 	}
@@ -102,7 +105,10 @@ char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_index) {
 }
 
 char Enigma_ProcessRotorReverse(enigma_t* device, char c, int rotor_index) {
-	int entry_index = (c - 'A' + Enigma_RotorPosition(device, rotor_index));
+	int entry_index = c - 'A' + Enigma_RotorPosition(device, rotor_index);
+	if (entry_index >= 26) {
+		entry_index -= 26;
+	}
 	char entry = alphabet[entry_index];
 	int exit_index = Enigma_FindIndex(device, entry, rotor_index) - Enigma_RotorPosition(device, rotor_index);
 	if (exit_index < 0) {
@@ -114,13 +120,13 @@ char Enigma_ProcessRotorReverse(enigma_t* device, char c, int rotor_index) {
 
 int Enigma_StepRotor(enigma_t* device, int rotor_index) {
 	int at_notch = device->rotor_positions[rotor_index] == (device->rotors[rotor_index]->notches[0] - 'A') || device->rotor_positions[rotor_index] == (device->rotors[rotor_index]->notches[1] - 'A');
-	device->rotor_positions[rotor_index] = (device->rotor_positions[rotor_index] + 1) % 26;
+	device->rotor_positions[rotor_index] = (Enigma_RotorPosition(device, rotor_index) + 1) % 26;
 	return at_notch;
 }
 
 int Enigma_IsAtNotch(enigma_t* device, int rotor_index) {
-	char n = alphabet[device->rotor_positions[rotor_index]];
+	char n = alphabet[Enigma_RotorPosition(device, rotor_index)];
 	enigma_rotor_t* r = device->rotors[rotor_index];
-	return n == (r->notches[0] - 'A') || n == (r->notches[1] - 'A');
+	return n == r->notches[0] || n == r->notches[1];
 }
 
