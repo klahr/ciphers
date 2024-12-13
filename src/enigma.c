@@ -7,10 +7,11 @@
 static const char* alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 char Enigma_ProcessLetter(enigma_t* device, char c);
-int Enigma_StepRotor(enigma_t* device, int rotor_position);
-int Enigma_IsAtNotch(enigma_t* device, int rotor_position);
-char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_position);
-int Enigma_FindIndex(enigma_t* device, char c, int rotor_position);
+int Enigma_StepRotor(enigma_t* device, int rotor_index);
+int Enigma_IsAtNotch(enigma_t* device, int rotor_index);
+char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_index);
+char Enigma_ProcessRotorReverse(enigma_t* device, char c, int rotor_index);
+int Enigma_FindIndex(enigma_t* device, char c, int rotor_index);
 
 void Enigma_Init(enigma_t* device) {
 	memset(device, 0, sizeof(enigma_t));
@@ -18,6 +19,9 @@ void Enigma_Init(enigma_t* device) {
 	device->rotors[1] = &enigma_rotor_ii;
 	device->rotors[2] = &enigma_rotor_iii;
 	device->reflector = &enigma_reflector_ukw_b;
+	for (size_t i = 0; i < sizeof(device->ring_positions)/sizeof(device->ring_positions[0]); ++i) {
+		device->ring_positions[i] = 1;
+	}
 }
 
 void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, size_t output_size) {
@@ -60,40 +64,63 @@ char Enigma_ProcessLetter(enigma_t* device, char c) {
 
 	l = (*device->reflector)[l - 'A'];
 
-	// TODO: Process reverse.
+	for (int i = 0; i < num_rotors; ++i) {
+		l = Enigma_ProcessRotorReverse(device, l, i);
+	}
 
 	return l;
 }
 
-int Enigma_FindIndex(enigma_t* device, char c, int rotor_position) {
+int Enigma_FindIndex(enigma_t* device, char c, int rotor_index) {
 	for (int i = 0; i < 26; ++i) {
-		if (device->rotors[rotor_position]->wiring[i] == c) {
+		if (device->rotors[rotor_index]->wiring[i] == c) {
 			return i;
 		}
 	}
 	return -1;
 }
 
-char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_position) {
-	int entryIndex = (c - 'A' + device->rotor_positions[rotor_position] - device->ring_positions[rotor_position]) % 26;
-	char entry = device->rotors[rotor_position]->wiring[entryIndex];
-	int exitIndex = entry - 'A' - rotor_position;
-	if (exitIndex < 0) {
-		exitIndex += 26;
+int Enigma_RotorPosition(enigma_t* device, int rotor_index) {
+	int p = device->rotor_positions[rotor_index] - device->ring_positions[rotor_index] + 1;
+	if (p >= 26) {
+		p -= 26;
+	} else if (p < 0) {
+		p += 26;
 	}
-	char exit = alphabet[exitIndex];
+	return p;
+}
+
+char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_index) {
+	int entry_index = (c - 'A' + Enigma_RotorPosition(device, rotor_index));
+	char entry = device->rotors[rotor_index]->wiring[entry_index];
+	int exit_index = entry - 'A' - device->rotor_positions[rotor_index];
+	if (exit_index < 0) {
+		exit_index += 26;
+	}
+	char exit = alphabet[exit_index];
 	return exit;
 }
 
-int Enigma_StepRotor(enigma_t* device, int rotor_position) {
-	int at_notch = device->rotor_positions[rotor_position] == (device->rotors[rotor_position]->notches[0] - 'A') || device->rotor_positions[rotor_position] == (device->rotors[rotor_position]->notches[1] - 'A');
-	device->rotor_positions[rotor_position] = (device->rotor_positions[rotor_position] + 1) % 26;
+char Enigma_ProcessRotorReverse(enigma_t* device, char c, int rotor_index) {
+	int entry_index = (c - 'A' + Enigma_RotorPosition(device, rotor_index));
+	char entry = alphabet[entry_index];
+	int exit_index = Enigma_FindIndex(device, entry, rotor_index) - Enigma_RotorPosition(device, rotor_index);
+	if (exit_index < 0) {
+		exit_index += 26;
+	}
+	char exit = alphabet[exit_index];
+	return exit;
+}
+
+int Enigma_StepRotor(enigma_t* device, int rotor_index) {
+	int at_notch = device->rotor_positions[rotor_index] == (device->rotors[rotor_index]->notches[0] - 'A') || device->rotor_positions[rotor_index] == (device->rotors[rotor_index]->notches[1] - 'A');
+	device->rotor_positions[rotor_index] = (device->rotor_positions[rotor_index] + 1) % 26;
 	return at_notch;
 }
 
-int Enigma_IsAtNotch(enigma_t* device, int rotor) {
-	char n = alphabet[device->rotor_positions[rotor]];
-	enigma_rotor_t* r = device->rotors[rotor];
+int Enigma_IsAtNotch(enigma_t* device, int rotor_index) {
+	char n = alphabet[device->rotor_positions[rotor_index]];
+	enigma_rotor_t* r = device->rotors[rotor_index];
 	return n == (r->notches[0] - 'A') || n == (r->notches[1] - 'A');
 }
 
