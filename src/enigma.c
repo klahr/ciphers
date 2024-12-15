@@ -16,14 +16,11 @@ char Enigma_PlugboardResolve(enigma_t* device, char c);
 
 void Enigma_Init(enigma_t* device) {
 	memset(device, 0, sizeof(enigma_t));
-	device->rotors[0] = &enigma_rotor_i;
-	device->rotors[1] = &enigma_rotor_ii;
-	device->rotors[2] = &enigma_rotor_iii;
-	device->reflector = &enigma_reflector_ukw_b;
+	Enigma_SetRotor(device, 0, &enigma_rotor_i, 'A', 1);
+	Enigma_SetRotor(device, 1, &enigma_rotor_ii, 'A', 1);
+	Enigma_SetRotor(device, 2, &enigma_rotor_iii, 'A', 1);
+	Enigma_SetReflector(device, &enigma_reflector_ukw_b);
 	device->double_stepping = 1;
-	for (size_t i = 0; i < sizeof(device->ring_positions)/sizeof(device->ring_positions[0]); ++i) {
-		device->ring_positions[i] = 1;
-	}
 }
 
 void Enigma_SetRotor(enigma_t* device, int rotor_index, enigma_rotor_t* rotor, char position, int ring_setting) {
