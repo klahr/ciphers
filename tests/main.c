@@ -1,4 +1,5 @@
 #include "ciphers/enigma.h"
+#include "ciphers/lorenz.h"
 #include <unit-check/uc.h>
 
 TEST(Enigma) {
@@ -46,6 +47,11 @@ TEST(Enigma_Cryptii) {
 	char encrypted[2048] = {0};
 	Enigma_ProcessMessage(&device, "The quick brown fox jumps over the lazy dog.", encrypted, sizeof(encrypted));
 	ASSERT_STR_EQ(encrypted, "XASVJ VVVGS JJTDP BKNLJ RUZGG GUIOL XKIVF", "encrypted");
+}
+
+TEST(Lorenz) {
+	lorenz_t device;
+	Lorenz_Init(&device);
 }
 
 int main(void) {
