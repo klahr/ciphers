@@ -35,6 +35,21 @@ TEST(Enigma_LongMessage) {
 		"encrypted"); 
 }
 
+TEST(Enigma_Cryptii) {
+	enigma_t device;
+	Enigma_Init(&device);
+	device.rotors[0] = &enigma_rotor_vi;
+	device.rotors[1] = &enigma_rotor_i;
+	device.rotor_positions[1] = 16;
+	device.rotors[2] = &enigma_rotor_iii;
+	device.rotor_positions[2] = 11;
+	memcpy(device.plugboard_connection_pairs, "BQCRDIEJKWMTOSPXUZGH", 20);
+
+	char encrypted[2048] = {0};
+	Enigma_ProcessMessage(&device, "The quick brown fox jumps over the lazy dog.", encrypted, sizeof(encrypted));
+	ASSERT_STR_EQ(encrypted, "XASVJ VVVGS JJTDP BKNLJ RUZGG GUIOL XKIVF", "encrypted");
+}
+
 int main(void) {
 	return UC_PrintResults();
 }

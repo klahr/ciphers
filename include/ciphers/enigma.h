@@ -21,6 +21,7 @@ typedef struct {
 	enigma_reflector_t* reflector;
 	int ring_positions[5];
 	int rotor_positions[5];
+	char plugboard_connection_pairs[20];
 } enigma_t;
 
 #pragma GCC diagnostic push
@@ -49,6 +50,11 @@ static enigma_rotor_t enigma_rotor_iv = {
 static enigma_rotor_t enigma_rotor_v = {
 	.wiring = "VZBRGITYUPSDNHLXAWMJQOFECK",
 	.notches = {'Z', 0},
+};
+
+static enigma_rotor_t enigma_rotor_vi = {
+	.wiring = "JPGVOUMFYQBENHZRDKASXLICTW",
+	.notches = {'Z', 'M'},
 };
 
 static enigma_reflector_t enigma_reflector_ukw_a = "EJMZALYXVBWFCRQUONTSPIKHGD";

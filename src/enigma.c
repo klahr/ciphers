@@ -12,6 +12,7 @@ int Enigma_IsAtNotch(enigma_t* device, int rotor_index);
 char Enigma_ProcessRotor(enigma_t* device, char c, int rotor_index);
 char Enigma_ProcessRotorReverse(enigma_t* device, char c, int rotor_index);
 int Enigma_FindIndex(enigma_t* device, char c, int rotor_index);
+char Enigma_PlugboardResolve(enigma_t* device, char c);
 
 void Enigma_Init(enigma_t* device) {
 	memset(device, 0, sizeof(enigma_t));
@@ -42,7 +43,7 @@ void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, 
 }
 
 char Enigma_ProcessLetter(enigma_t* device, char c) {
-	char l = c;
+	char l = Enigma_PlugboardResolve(device, c);
 	int step = 1;
 	int num_rotors;
 	for (num_rotors = 0; num_rotors < 5; ++num_rotors) {
@@ -70,7 +71,7 @@ char Enigma_ProcessLetter(enigma_t* device, char c) {
 		l = Enigma_ProcessRotorReverse(device, l, i);
 	}
 
-	return l;
+	return Enigma_PlugboardResolve(device, l);;
 }
 
 int Enigma_FindIndex(enigma_t* device, char c, int rotor_index) {
@@ -130,5 +131,16 @@ int Enigma_IsAtNotch(enigma_t* device, int rotor_index) {
 	char n = alphabet[Enigma_RotorPosition(device, rotor_index)];
 	enigma_rotor_t* r = device->rotors[rotor_index];
 	return n == r->notches[0] || n == r->notches[1];
+}
+
+char Enigma_PlugboardResolve(enigma_t* device, char c) {
+	for (size_t i = 0; i < strlen(device->plugboard_connection_pairs); i += 2) {
+		if (device->plugboard_connection_pairs[i] == c) {
+			return device->plugboard_connection_pairs[i+1];
+		} else if (device->plugboard_connection_pairs[i+1] == c) {
+			return device->plugboard_connection_pairs[i];
+		}
+	}
+	return c;
 }
 
