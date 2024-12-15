@@ -16,9 +16,9 @@ char Enigma_PlugboardResolve(enigma_t* device, char c);
 
 void Enigma_Init(enigma_t* device) {
 	memset(device, 0, sizeof(enigma_t));
-	Enigma_SetRotor(device, 0, &enigma_rotor_i, 'A', 1);
-	Enigma_SetRotor(device, 1, &enigma_rotor_ii, 'A', 1);
-	Enigma_SetRotor(device, 2, &enigma_rotor_iii, 'A', 1);
+	for (int i = 0; i < 3; ++i) {
+		Enigma_SetRotor(device, i, &enigma_rotor_i + i, 'A', 1);  // Set 3 rotors sequentially
+	}
 	Enigma_SetReflector(device, &enigma_reflector_ukw_b);
 	device->double_stepping = 1;
 }
@@ -35,9 +35,10 @@ void Enigma_SetReflector(enigma_t* device, enigma_reflector_t* reflector) {
 
 void Enigma_SetPlugboardConnections(enigma_t* device, const char* connections) {
 	size_t pc = 0;
-	for (size_t i = 0; i < strlen(connections) && pc < 20; ++i) {
+	size_t len = strlen(connections);
+	for (size_t i = 0; i < len && pc < 20; ++i) {
 		char c = toupper(connections[i]);
-		if (c >= 'A' && c <= 'Z') {
+		if (isalpha(c)) {
 			device->plugboard_connection_pairs[pc++] = c;
 		}
 	}
@@ -48,7 +49,7 @@ void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, 
 	size_t l = 0;
 	for (size_t i = 0; i < strlen(message) && n < output_size-1; ++i) {
 		char c = toupper(message[i]);
-		if (c >= 'A' && c <= 'Z') {
+		if (isalpha(c)) {
 			c = Enigma_ProcessLetter(device, c);
 			if (l != 0 && c != 0 && l%5 == 0) {
 				output[n++] = ' ';
@@ -57,11 +58,12 @@ void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, 
 			output[n++] = c;
 		}
 	}
-	output[n] = 0;
+	output[n] = '\0';
 }
 
 char Enigma_ProcessLetter(enigma_t* device, char c) {
-	char l = Enigma_PlugboardResolve(device, c);
+	c = Enigma_PlugboardResolve(device, c);
+
 	int step = 1;
 	int num_rotors;
 	for (num_rotors = 0; num_rotors < 5; ++num_rotors) {
@@ -80,16 +82,16 @@ char Enigma_ProcessLetter(enigma_t* device, char c) {
 	}
 
 	for (int i = num_rotors-1; i >= 0; --i) {
-		l = Enigma_ProcessRotor(device, l, i);
+		c = Enigma_ProcessRotor(device, c, i);
 	}
 
-	l = (*device->reflector)[l - 'A'];
+	c = (*device->reflector)[c - 'A'];
 
 	for (int i = 0; i < num_rotors; ++i) {
-		l = Enigma_ProcessRotorReverse(device, l, i);
+		c = Enigma_ProcessRotorReverse(device, c, i);
 	}
 
-	return Enigma_PlugboardResolve(device, l);;
+	return Enigma_PlugboardResolve(device, c);;
 }
 
 int Enigma_FindIndex(enigma_t* device, char c, int rotor_index) {
