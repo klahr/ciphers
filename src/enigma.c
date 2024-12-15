@@ -26,6 +26,21 @@ void Enigma_Init(enigma_t* device) {
 	}
 }
 
+void Enigma_SetRotorSetting(enigma_t* device, int rotor_index, char position, int ring_setting) {
+	device->rotor_positions[rotor_index] = toupper(position) - 'A';
+	device->ring_positions[rotor_index] = ring_setting;
+}
+
+void Enigma_SetPlugboardConnections(enigma_t* device, const char* connections) {
+	size_t pc = 0;
+	for (size_t i = 0; i < strlen(connections) && pc < 20; ++i) {
+		char c = toupper(connections[i]);
+		if (c >= 'A' && c <= 'Z') {
+			device->plugboard_connection_pairs[pc++] = c;
+		}
+	}
+}
+
 void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, size_t output_size) {
 	size_t n = 0;
 	size_t l = 0;

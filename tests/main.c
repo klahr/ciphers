@@ -40,10 +40,10 @@ TEST(Enigma_Cryptii) {
 	Enigma_Init(&device);
 	device.rotors[0] = &enigma_rotor_vi;
 	device.rotors[1] = &enigma_rotor_i;
-	device.rotor_positions[1] = 16;
+	Enigma_SetRotorSetting(&device, 1, 'Q', 1);
 	device.rotors[2] = &enigma_rotor_iii;
-	device.rotor_positions[2] = 11;
-	memcpy(device.plugboard_connection_pairs, "BQCRDIEJKWMTOSPXUZGH", 20);
+	Enigma_SetRotorSetting(&device, 2, 'L', 1);
+	Enigma_SetPlugboardConnections(&device, "bq cr di ej kw mt os px uz gh");
 
 	char encrypted[2048] = {0};
 	Enigma_ProcessMessage(&device, "The quick brown fox jumps over the lazy dog.", encrypted, sizeof(encrypted));
