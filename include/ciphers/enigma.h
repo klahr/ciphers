@@ -65,7 +65,8 @@ static enigma_reflector_t enigma_reflector_ukw_c = "FVPJIAOYEDRZXWGCTKUQSBNMHL";
 #pragma GCC diagnostic pop
 
 void Enigma_Init(enigma_t* device);
-void Enigma_SetRotorSetting(enigma_t* device, int rotor_index, char position, int ring_setting);
+void Enigma_SetRotor(enigma_t* device, int rotor_index, enigma_rotor_t* rotor, char position, int ring_setting);
+void Enigma_SetReflector(enigma_t* device, enigma_reflector_t* reflector);
 void Enigma_SetPlugboardConnections(enigma_t* device, const char* connections);
 void Enigma_ProcessMessage(enigma_t* device, const char* message, char* output, size_t output_size);
 

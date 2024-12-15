@@ -26,9 +26,14 @@ void Enigma_Init(enigma_t* device) {
 	}
 }
 
-void Enigma_SetRotorSetting(enigma_t* device, int rotor_index, char position, int ring_setting) {
+void Enigma_SetRotor(enigma_t* device, int rotor_index, enigma_rotor_t* rotor, char position, int ring_setting) {
+	device->rotors[rotor_index] = rotor;
 	device->rotor_positions[rotor_index] = toupper(position) - 'A';
 	device->ring_positions[rotor_index] = ring_setting;
+}
+
+void Enigma_SetReflector(enigma_t* device, enigma_reflector_t* reflector) {
+	device->reflector = reflector;
 }
 
 void Enigma_SetPlugboardConnections(enigma_t* device, const char* connections) {

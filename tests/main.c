@@ -38,11 +38,9 @@ TEST(Enigma_LongMessage) {
 TEST(Enigma_Cryptii) {
 	enigma_t device;
 	Enigma_Init(&device);
-	device.rotors[0] = &enigma_rotor_vi;
-	device.rotors[1] = &enigma_rotor_i;
-	Enigma_SetRotorSetting(&device, 1, 'Q', 1);
-	device.rotors[2] = &enigma_rotor_iii;
-	Enigma_SetRotorSetting(&device, 2, 'L', 1);
+	Enigma_SetRotor(&device, 0, &enigma_rotor_vi, 'A', 1);
+	Enigma_SetRotor(&device, 1, &enigma_rotor_i, 'Q', 1);
+	Enigma_SetRotor(&device, 2, &enigma_rotor_iii, 'L', 1);
 	Enigma_SetPlugboardConnections(&device, "bq cr di ej kw mt os px uz gh");
 
 	char encrypted[2048] = {0};
