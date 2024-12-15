@@ -20,6 +20,7 @@ void Enigma_Init(enigma_t* device) {
 	device->rotors[1] = &enigma_rotor_ii;
 	device->rotors[2] = &enigma_rotor_iii;
 	device->reflector = &enigma_reflector_ukw_b;
+	device->double_stepping = 1;
 	for (size_t i = 0; i < sizeof(device->ring_positions)/sizeof(device->ring_positions[0]); ++i) {
 		device->ring_positions[i] = 1;
 	}
@@ -53,7 +54,7 @@ char Enigma_ProcessLetter(enigma_t* device, char c) {
 	}
 
 	for (int i = num_rotors-1; i >= 0; --i) {
-		if (Enigma_IsAtNotch(device, i)) {
+		if (device->double_stepping && Enigma_IsAtNotch(device, i)) {
 			step = 1;
 		}
 		if (step != 0) {

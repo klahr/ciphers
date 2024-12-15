@@ -22,6 +22,7 @@ typedef struct {
 	int ring_positions[5];
 	int rotor_positions[5];
 	char plugboard_connection_pairs[20];
+	int double_stepping;
 } enigma_t;
 
 #pragma GCC diagnostic push
