@@ -1,6 +1,15 @@
 #include "ciphers/enigma.h"
 #include "ciphers/lorenz.h"
+#include "ciphers/baudot.h"
 #include <unit-check/uc.h>
+
+TEST(Baudot) {
+	baudot_t baudot = Baudot_Encode('A', BAUDOT_MODE_LETTERS);
+	ASSERT_EQ(baudot, BAUDOT_A, "Baudot encode A -> BAUDOT_A");
+
+	char ascii = Baudot_Decode(BAUDOT_A, BAUDOT_MODE_LETTERS);
+	ASSERT_EQ(ascii, 'A', "Baudot decode BAUDOT_A -> A");
+}
 
 TEST(Enigma) {
 	enigma_t device;
