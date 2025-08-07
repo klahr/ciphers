@@ -10,9 +10,9 @@ void Lorenz_Init(lorenz_t* device) {
 void Lorenz_SetWheel(lorenz_t* device, int wheel, const char* pins, char position) {
 	size_t len = strlen(pins);
 	for (size_t i = 0; i < len; i++) {
-		if (pins[i] == '1') {
+		if (pins[i] == '1' || pins[i] == 'x' || pins[i] == 'X') {
 			device->wheels[wheel].pins |= (1LL << i);
-		} else if (pins[i] == '0') {
+		} else if (pins[i] == '0' || pins[i] == '.') {
 			device->wheels[wheel].pins &= ~(1LL << i);
 		}
 	}
@@ -20,5 +20,6 @@ void Lorenz_SetWheel(lorenz_t* device, int wheel, const char* pins, char positio
 }
 
 void Lorenz_ProcessMessage(lorenz_t* device, const char* message, char* output, size_t output_size) {
+	// TODO: Implement the Lorenz cipher processing logic
 }
 
