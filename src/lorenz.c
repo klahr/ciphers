@@ -7,3 +7,6 @@ void Lorenz_Init(lorenz_t* device) {
 	memset(device, 0, sizeof(lorenz_t));
 }
 
+void Lorenz_SetWheel(lorenz_t* device, int wheel, const char* pins) {
+}
+
