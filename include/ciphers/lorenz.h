@@ -35,6 +35,7 @@ typedef struct {
 
 void Lorenz_Init(lorenz_t* device);
 void Lorenz_SetWheel(lorenz_t* device, int wheel, const char* pins, char position);
+void Lorenz_ProcessMessage(lorenz_t* device, const char* message, char* output, size_t output_size); 
 
 #ifdef __cplusplus
 }

@@ -19,3 +19,6 @@ void Lorenz_SetWheel(lorenz_t* device, int wheel, const char* pins, char positio
 	device->wheels[wheel].position = position;
 }
 
+void Lorenz_ProcessMessage(lorenz_t* device, const char* message, char* output, size_t output_size) {
+}
+
