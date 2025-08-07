@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 
-#ifndef __CIPHERS_BAUDOT_H__
-#define __CIPHERS_BAUDOT_H__
+#ifndef CIPHERS_BAUDOT_H
+#define CIPHERS_BAUDOT_H
 
 #ifdef __cplusplus
 extern "C" {

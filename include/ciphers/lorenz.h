@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 
-#ifndef __CIPHERS_LORENZ_H__
-#define __CIPHERS_LORENZ_H__
+#ifndef CIPHERS_LORENZ_H
+#define CIPHERS_LORENZ_H
 
 #include <stdio.h>
 

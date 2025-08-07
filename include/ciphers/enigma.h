@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 
-#ifndef __CIPHERS_ENIGMA_H__
-#define __CIPHERS_ENIGMA_H__
+#ifndef CIPHERS_ENIGMA_H
+#define CIPHERS_ENIGMA_H
 
 #include <stdio.h>
 
