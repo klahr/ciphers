@@ -51,7 +51,7 @@ typedef enum {
 
 typedef enum {
 	BAUDOT_MODE_LETTERS,
-	BAUDOT_MLDE_FIGURES
+	BAUDOT_MODE_FIGURES
 } baudot_mode_t;
 
 baudot_t Baudot_Encode(char ascii, baudot_mode_t mode);
