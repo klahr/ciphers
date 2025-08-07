@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -I../include -Wall -Wextra -pedantic -O0 -g
+CFLAGS = -std=c23 -I../include -Wall -Wextra -pedantic -O0 -g
 LDFLAGS = -L../lib -lunit-check
 
 SRC_DIRS = . ../src

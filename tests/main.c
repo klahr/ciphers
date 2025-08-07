@@ -52,6 +52,10 @@ TEST(Enigma_Cryptii) {
 TEST(Lorenz) {
 	lorenz_t device;
 	Lorenz_Init(&device);
+
+	char encrypted[2048] = {0};
+	Lorenz_ProcessMessage(&device, "AAAAA", encrypted, sizeof(encrypted));
+	ASSERT_STR_EQ(encrypted, "AAAAA", "encrypted");
 }
 
 int main(void) {
