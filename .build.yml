@@ -1,0 +1,19 @@
+simage: archlinux
+packages:
+  - cmake
+sources:
+  - https://git.sr.ht/~klahr/ciphers
+  - https://git.sr.ht/~klahr/unit-check
+tasks:
+  - deps: |
+      cd unit-check
+      mkdir buil
+      cd build
+      cmake ..
+      make
+      sudo make install
+  - test: |
+      cd ciphers/tests
+      make
+      ./tests
+
