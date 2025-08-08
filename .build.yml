@@ -1,4 +1,4 @@
-simage: archlinux
+image: archlinux
 packages:
   - cmake
 sources:
