@@ -1,5 +1,5 @@
 #include "ciphers/enigma.h"
-#include "ciphers/lorenz.h"
+#include "ciphers/tunny.h"
 #include "ciphers/baudot.h"
 #include <unit-check/uc.h>
 
@@ -58,12 +58,12 @@ TEST(Enigma_Cryptii) {
 	ASSERT_STR_EQ(encrypted, "XASVJ VVVGS JJTDP BKNLJ RUZGG GUIOL XKIVF", "encrypted");
 }
 
-TEST(Lorenz) {
-	lorenz_t device;
-	Lorenz_Init(&device);
+TEST(Tunny) {
+	tunny_t device;
+	Tunny_Init(&device);
 
 	char encrypted[2048] = {0};
-	Lorenz_ProcessMessage(&device, "AAAAA", encrypted, sizeof(encrypted));
+	Tunny_ProcessMessage(&device, "AAAAA", encrypted, sizeof(encrypted));
 	ASSERT_STR_EQ(encrypted, "AAAAA", "encrypted");
 }
 
