@@ -12,7 +12,7 @@ Ciphers is a collection of software implementations of cryptographic machines, i
 
 ## Installation
 ```yaml
-$ git clone https://git.sr.ht:~/klahr/ciphers
+$ git clone https://github.com/klahr/ciphers
 $ cd ciphers
 $ make
 $ sudo make install
