@@ -67,7 +67,7 @@ encrypted: ILBDA AMTAZ
 ```
 
 ## Maintainers
-[~klahr](https://sr.ht/~klahr)
+[~klahr](https://github.com/klahr)
 
 ## Contributing
 We enthusiastically encourage and welcome contributions.
